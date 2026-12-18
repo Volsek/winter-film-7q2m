@@ -3,62 +3,241 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#18382e">
   <meta name="robots" content="noindex,nofollow">
-  <meta name="theme-color" content="#10201b">
-  <title>A Little Christmas Film for Roxi</title>
+  <title>Our First Christmas | Roxi &amp; Dawid</title>
   <style>
-    :root{color-scheme:dark;--night:#10201b;--pine:#19362b;--cream:#fff4dd;--gold:#f2d18b;--rose:#bd6b71;--muted:#c1c9bd;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;--serif:Georgia,'Times New Roman',serif}
-    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#476552 0,#1b3329 42%,#0b1512 100%);color:var(--cream);font-family:system-ui,-apple-system,'Segoe UI',sans-serif;display:grid;place-items:center;padding:22px;overflow-x:hidden}.page{width:min(1020px,100%);margin:auto}.mast{display:flex;justify-content:space-between;align-items:center;margin:0 2px 16px;color:#d7ddcf;font:10px var(--mono);letter-spacing:.14em;text-transform:uppercase}.brand{display:flex;align-items:center;gap:9px}.brand b{font-size:17px;color:var(--gold)}.status{color:#c4dfb5}.film{position:relative;min-height:650px;overflow:hidden;border:1px solid #f1d79b42;border-radius:24px;background:#14241e;box-shadow:0 28px 90px #0009;isolation:isolate}.snow{position:absolute;inset:0;z-index:3;overflow:hidden;pointer-events:none}.flake{position:absolute;top:-12px;left:var(--x);width:var(--size);height:var(--size);border-radius:50%;background:#fff8e7;opacity:.8;animation:fall var(--speed) linear var(--delay) infinite}@keyframes fall{to{transform:translate(35px,760px);opacity:.1}}
-    .backdrop{position:absolute;inset:0;background:linear-gradient(180deg,#29433b,#172a24 60%,#101d19)}.window{position:absolute;right:10%;top:8%;width:34%;height:35%;border:8px solid #725e48;background:linear-gradient(#344e6a 0 58%,#c2d5ce 59%);box-shadow:0 0 0 3px #fff3d52b,inset 0 0 35px #15251e}.window:before,.window:after{content:"";position:absolute;background:#80684c}.window:before{width:5px;height:100%;left:50%}.window:after{height:5px;width:100%;top:58%}.moon{position:absolute;right:18%;top:14%;width:24px;height:24px;border-radius:50%;background:#ffedbc;box-shadow:0 0 30px #ffe9ae}.tree{position:absolute;right:8%;bottom:5%;width:32%;height:52%;filter:drop-shadow(0 0 24px #e4bd6f3a)}.scene-floor{position:absolute;bottom:0;left:0;right:0;height:12%;background:linear-gradient(#b99e7840,#423628);border-top:1px solid #efce7b50}.scene-content{position:absolute;inset:0;z-index:1;display:grid;grid-template-columns:1fr .92fr;align-items:center;padding:clamp(24px,5vw,64px);gap:30px;opacity:0;transform:translateY(18px) scale(.985);pointer-events:none;transition:opacity .65s,transform .65s}.scene-content.active{opacity:1;transform:none;pointer-events:auto}.copy{z-index:2}.eyebrow{margin:0 0 18px;color:var(--gold);font:10px var(--mono);letter-spacing:.2em;text-transform:uppercase}.copy h1{margin:0 0 18px;font:400 clamp(42px,6vw,70px)/.96 var(--serif);letter-spacing:-.04em}.copy p{max-width:420px;margin:0 0 22px;color:#e1e4d8;font-size:15px;line-height:1.7}.small{font:10px var(--mono)!important;letter-spacing:.06em;color:#abb9aa!important}.photo-frame{position:relative;z-index:2;margin:auto;width:min(100%,370px);height:min(460px,65vh);border:6px solid #f5e5c8;border-radius:18px;background:#29342c;box-shadow:0 22px 60px #0008;overflow:hidden;transform:rotate(2deg);animation:photo-in .8s both}.photo-frame img{display:block;width:100%;height:100%;object-fit:cover}.photo-frame:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#111a14b8,transparent 38%);pointer-events:none}@keyframes photo-in{from{opacity:0;transform:translateY(18px) rotate(-2deg) scale(.96)}to{opacity:1;transform:rotate(2deg) scale(1)}}.photo-caption{position:absolute;z-index:2;bottom:17px;left:16px;right:16px;font:italic 18px var(--serif);color:#fff4dc;text-shadow:0 2px 10px #000}.gallery-buttons{position:absolute;z-index:4;right:12px;top:12px;display:flex;gap:8px}.circle{width:36px;height:36px;border:1px solid #fff8;background:#14241ecc;color:#fff;border-radius:50%;font-size:18px;cursor:pointer}.circle:focus-visible,.button:focus-visible{outline:3px solid white;outline-offset:3px}.button{border:0;border-radius:99px;background:var(--gold);color:#18231c;font-weight:750;letter-spacing:.035em;padding:14px 22px;font-size:12px;cursor:pointer;box-shadow:0 6px 25px #e8c77e25;transition:transform .2s}.button:hover{transform:translateY(-2px)}.controls{position:absolute;z-index:5;left:clamp(24px,5vw,64px);right:clamp(24px,5vw,64px);bottom:25px;display:flex;align-items:center;justify-content:space-between}.progress{font:10px var(--mono);color:#bbc4b6;letter-spacing:.12em}.dots{display:flex;gap:6px}.dots i{width:6px;height:6px;border-radius:50%;background:#758175}.dots i.on{background:var(--gold);box-shadow:0 0 10px #f2d18b}
-    .gift-scene{position:absolute;inset:0;z-index:1;display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .5s}.gift-scene.active{opacity:1;pointer-events:auto}.castle{position:absolute;left:50%;top:45%;width:min(48vw,360px);transform:translate(-50%,-50%);filter:drop-shadow(0 0 28px #f4d48785);animation:castle-float 3s ease-in-out infinite alternate}.gift-box{position:absolute;left:50%;top:76%;width:72px;height:62px;transform:translate(-50%,-50%);background:#a94953;border:2px solid var(--gold);box-shadow:0 0 38px #f0ce7b88;animation:box-glow 1s ease-in-out infinite alternate}.gift-box:before{content:"";position:absolute;left:31px;top:-8px;width:9px;height:69px;background:var(--gold)}.gift-box:after{content:"";position:absolute;left:20px;top:-15px;width:28px;height:17px;border:4px solid var(--gold);border-radius:50% 50% 0 50%;transform:rotate(20deg)}@keyframes castle-float{to{transform:translate(-50%,-54%)}}@keyframes box-glow{to{box-shadow:0 0 65px #f0ce7be0;transform:translate(-50%,-56%)}}.gift-copy{position:absolute;z-index:3;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:30px;background:linear-gradient(0deg,#101d19 4%,#101d19de 27%,transparent 70%);opacity:0;transform:translateY(14px);transition:opacity .7s,transform .7s}.gift-copy.active{opacity:1;transform:none}.gift-copy .eyebrow{margin-bottom:12px}.gift-copy h1{margin:0 0 12px;font:400 clamp(42px,8vw,76px)/.95 var(--serif);text-shadow:0 4px 28px #0009}.gift-copy p{margin:0 0 14px;max-width:470px;color:#e2e4d8;line-height:1.65}.ticket{margin-top:5px;padding:15px 24px;border:1px solid #efd18a99;border-radius:14px;background:#162b22e8;box-shadow:0 0 35px #efcf7d22}.ticket small{font:9px var(--mono);letter-spacing:.17em;text-transform:uppercase;color:var(--gold)}.ticket h2{margin:8px 0 0;font:400 29px var(--serif)}.signature{margin-top:13px!important;color:var(--gold)!important;font:italic 20px var(--serif)}.restart{margin-top:5px;background:transparent;border:1px solid #efe3c9a3;color:#f7edda;border-radius:99px;padding:10px 18px;cursor:pointer;font-size:11px}
-    @media(max-width:700px){body{padding:12px}.mast{font-size:8px;margin-bottom:10px}.film{min-height:calc(100svh - 64px);border-radius:19px}.backdrop{height:58%}.window{right:8%;top:8%;width:48%;height:34%}.tree{right:4%;bottom:1%;width:39%;height:45%}.scene-floor{height:38%}.scene-content{position:absolute;inset:0;display:block;padding:0}.copy{position:absolute;left:25px;right:25px;bottom:93px}.copy h1{font-size:clamp(40px,11vw,58px)}.copy p{font-size:14px;margin-bottom:13px}.photo-frame{position:absolute;left:50%;top:6%;transform:translateX(-50%) rotate(2deg);width:min(66vw,290px);height:43%;animation:mobile-photo-in .8s both}.photo-frame img{object-position:center 45%}@keyframes mobile-photo-in{from{opacity:0;transform:translate(-50%,18px) rotate(-2deg) scale(.96)}to{opacity:1;transform:translateX(-50%) rotate(2deg) scale(1)}}.controls{left:25px;right:25px;bottom:22px}.gift-scene{position:absolute;inset:0}.castle{top:39%;width:min(65vw,320px)}.gift-box{top:62%;width:58px;height:50px}.gift-box:before{left:24px;height:57px}.gift-box:after{left:15px}.gift-copy{justify-content:flex-end;padding:35px 24px 105px;background:linear-gradient(0deg,#101d19 5%,#101d19ed 52%,transparent 100%)}.gift-copy h1{font-size:clamp(42px,11vw,62px)}.gift-copy p{font-size:14px}.ticket h2{font-size:25px}}
-    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+    :root {
+      color-scheme: light;
+      --paper: #f6f0e5;
+      --ink: #24382e;
+      --pine: #18382e;
+      --muted: #526459;
+      --berry: #8c3d43;
+      --gold: #dfb76c;
+      --line: #d9ccba;
+      --serif: Georgia, 'Times New Roman', serif;
+      --sans: system-ui, -apple-system, 'Segoe UI', sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      font-family: var(--sans);
+      background: radial-gradient(ellipse at 15% 0%, #fffaf0, transparent 55%), #e9e1d3;
+    }
+    button { font: inherit; cursor: pointer; }
+    button:focus-visible { outline: 3px solid #a65b3e; outline-offset: 4px; }
+    .page { width: min(1120px, calc(100% - 48px)); margin: auto; padding: 28px 0; }
+    .mast { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 22px; }
+    .brand { display: flex; align-items: center; gap: 11px; font: 600 15px var(--serif); }
+    .seal { display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid #b89a70; border-radius: 50%; color: var(--berry); font: 700 12px var(--serif); }
+    .mast-note, .eyebrow, .chapter, .caption-tag, .count { font-size: 10px; font-weight: 650; letter-spacing: .16em; text-transform: uppercase; }
+    .mast-note { color: var(--muted); text-align: right; }
+    .book { border: 1px solid #c9b99f; border-radius: 22px; overflow: hidden; background: var(--paper); box-shadow: 0 20px 55px #56422c26, 0 3px 8px #56422c12; }
+    .scene { display: grid; grid-template-columns: 1fr 1fr; min-height: 520px; }
+    .copy { padding: clamp(28px, 5.4vw, 66px); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+    .eyebrow { color: var(--berry); margin: 0 0 18px; }
+    h1 { margin: 0; font: 400 clamp(43px, 5.8vw, 78px)/.98 var(--serif); letter-spacing: -.055em; }
+    .copy-text { margin: 23px 0 0; max-width: 390px; color: var(--muted); font-size: clamp(15px, 1.6vw, 18px); line-height: 1.65; }
+    .sign { margin: 19px 0 0; color: var(--berry); font: italic 20px var(--serif); }
+    .art { position: relative; min-height: 390px; display: grid; place-items: center; overflow: hidden; isolation: isolate; background: #234536; }
+    .room { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -2; }
+    .art::after { position: absolute; inset: 0; z-index: -1; content: ''; background: radial-gradient(ellipse at center, transparent 35%, #10281f66); pointer-events: none; }
+    .print { position: relative; width: min(75%, 330px); margin: 0; padding: 9px 9px 15px; background: #fff7e8; box-shadow: 0 18px 36px #07170f88; transform: rotate(2.5deg); }
+    .print img { display: block; width: 100%; aspect-ratio: 4 / 4.1; object-fit: cover; background: #d9cbb5; }
+    .print figcaption { color: #493c30; text-align: center; font: italic 15px/1.35 var(--serif); padding: 12px 3px 0; }
+    .photo-nav { display: flex; justify-content: center; align-items: center; gap: 12px; margin-top: 9px; }
+    .photo-nav button { width: 32px; height: 32px; border: 1px solid #cabda6; border-radius: 50%; background: transparent; color: var(--ink); font-size: 20px; line-height: 1; }
+    .photo-nav span { color: var(--muted); font-size: 11px; }
+    .art-label { position: absolute; bottom: 14px; right: 16px; color: #f3dfb9; font: italic 14px var(--serif); }
+    .gift-art { width: min(80%, 350px); filter: drop-shadow(0 0 22px #f5ca7670); }
+    .ticket { margin-top: 23px; border: 1px solid #c8ab78; border-radius: 10px; padding: 16px 20px; background: #fff8eb; width: 100%; max-width: 390px; }
+    .ticket .caption-tag { color: var(--berry); }
+    .ticket h2 { margin: 6px 0 0; font: 400 clamp(26px, 3vw, 38px) var(--serif); }
+    .ticket p { color: var(--muted); margin: 5px 0 0; font-size: 13px; }
+    .navigation { border-top: 1px solid var(--line); padding: 18px 25px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .chapters { display: flex; align-items: center; gap: 9px; }
+    .chapter { width: 26px; height: 3px; background: #d5c8b5; border-radius: 4px; font-size: 0; }
+    .chapter.current { background: var(--berry); }
+    .count { color: var(--muted); letter-spacing: .09em; }
+    .actions { display: flex; align-items: center; gap: 10px; }
+    .back { border: 1px solid var(--line); background: transparent; color: var(--ink); border-radius: 30px; padding: 11px 15px; }
+    .primary { border: 0; border-radius: 30px; padding: 13px 21px; background: var(--pine); color: #fff6e5; font-weight: 650; font-size: 14px; transition: background .2s, transform .2s; }
+    .primary:hover { background: #295642; transform: translateY(-1px); }
+    .foot { margin: 17px 3px 0; display: flex; justify-content: space-between; color: var(--muted); font-size: 12px; }
+    .enter .copy, .enter .print, .enter .gift-art { animation: arrive .55s ease both; }
+    .enter .print { animation-name: photo-arrive; }
+    @keyframes arrive { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes photo-arrive { from { opacity: 0; transform: translateY(16px) rotate(-2deg); } to { opacity: 1; transform: rotate(2.5deg); } }
+    .snow { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 2; }
+    .flake { position: absolute; top: -10px; left: var(--x); width: var(--size); height: var(--size); background: #fff9e7; border-radius: 50%; opacity: .65; animation: snow var(--speed) linear var(--delay) infinite; }
+    @keyframes snow { to { transform: translate(20px, 650px); opacity: .15; } }
+    .light { animation: twinkle 2.4s ease-in-out infinite alternate; }
+    @keyframes twinkle { to { opacity: .48; } }
+    [hidden] { display: none !important; }
+    @media (max-width: 760px) {
+      .page { width: min(100% - 24px, 520px); padding: 15px 0; }
+      .mast { margin-bottom: 12px; }
+      .mast-note { font-size: 8px; }
+      .book { border-radius: 17px; }
+      .scene { display: flex; flex-direction: column-reverse; min-height: 0; }
+      .art { min-height: 290px; }
+      .print { width: min(51%, 220px); padding: 6px 6px 10px; }
+      .print img { aspect-ratio: 1.15; }
+      .print figcaption { padding-top: 7px; font-size: 12px; }
+      .copy { padding: 25px 24px 28px; }
+      h1 { font-size: clamp(42px, 11vw, 60px); }
+      .eyebrow { margin-bottom: 10px; }
+      .copy-text { margin-top: 13px; font-size: 15px; line-height: 1.5; }
+      .navigation { padding: 13px 15px; flex-wrap: wrap; }
+      .chapter { width: 16px; }
+      .actions { margin-left: auto; }
+      .foot { font-size: 10px; }
+      .gift-art { width: min(58%, 240px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .snow { display: none; }
+    }
   </style>
 </head>
 <body>
   <main class="page">
-    <header class="mast"><span class="brand"><b aria-hidden="true">✳</b> A little Christmas film</span><span class="status">for Roxi + Dawid</span></header>
-    <section class="film" id="film" aria-live="polite">
-      <div class="backdrop" aria-hidden="true">
-        <div class="window"><i class="moon"></i></div>
-        <svg class="tree" viewBox="0 0 150 230"><path d="M75 8 40 63h18L28 108h28L17 158h45l-8 43h42l-8-43h45l-39-50h28L92 63h18z" fill="#315942" stroke="#91a77b" stroke-width="2"/><path d="M75 201v25M48 72q28 15 55 0M36 119q38 18 77 0M25 164q48 18 101 0" fill="none" stroke="#e6c578" stroke-width="2"/><g fill="#f2d481"><circle cx="71" cy="54" r="3"/><circle cx="47" cy="102" r="3"/><circle cx="99" cy="113" r="3"/><circle cx="70" cy="147" r="3"/><circle cx="111" cy="158" r="3"/><circle cx="75" cy="8" r="7" fill="#f5d990"/></g><g fill="#b85d61"><circle cx="85" cy="78" r="4"/><circle cx="59" cy="129" r="4"/><circle cx="90" cy="174" r="4"/></g></svg>
-        <div class="scene-floor"></div>
+    <header class="mast">
+      <div class="brand"><span class="seal" aria-hidden="true">R + D</span> Roxi &amp; Dawid</div>
+      <span class="mast-note">Christmas keepsake</span>
+    </header>
+    <section class="book" aria-label="Our Christmas story">
+      <div class="scene enter" id="scene">
+        <div class="copy" aria-live="polite" aria-atomic="true">
+          <p class="eyebrow" id="eyebrow">A little Christmas story</p>
+          <h1 id="heading" tabindex="-1">Our first Christmas.</h1>
+          <p class="copy-text" id="description">Just you and me this Christmas, bebule. I made you a little something to celebrate it.</p>
+          <p class="sign" id="sign" hidden>Love, Dawid</p>
+          <div class="ticket" id="ticket" hidden>
+            <span class="caption-tag">Your Christmas gift</span>
+            <h2>Disneyland Paris</h2>
+            <p>Two tickets for Roxi and Dawid</p>
+          </div>
+        </div>
+        <div class="art">
+          <svg class="room" viewBox="0 0 500 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <linearGradient id="wall" x2="0" y2="1"><stop stop-color="#365c48"/><stop offset="1" stop-color="#142d23"/></linearGradient>
+              <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#1c3545"/><stop offset="1" stop-color="#637d79"/></linearGradient>
+              <radialGradient id="warm"><stop stop-color="#e9bb67" stop-opacity=".48"/><stop offset="1" stop-color="#e9bb67" stop-opacity="0"/></radialGradient>
+            </defs>
+            <path fill="url(#wall)" d="M0 0h500v520H0z"/>
+            <path fill="url(#sky)" stroke="#937852" stroke-width="9" d="M255 37h211v205H255z"/>
+            <path fill="#c8d0bb" opacity=".65" d="m260 198 34-32 26 20 38-40 50 40 23-19 31 28v42H260z"/>
+            <circle cx="421" cy="78" r="16" fill="#ffebbc"/>
+            <path d="M360 39v201M257 141h205" stroke="#937852" stroke-width="6"/>
+            <ellipse cx="398" cy="332" rx="140" ry="175" fill="url(#warm)"/>
+            <path d="M0 455h500v65H0z" fill="#72583d"/><path d="M0 456h500" stroke="#c4a575" stroke-width="3"/>
+            <path d="M415 254 384 305h16l-37 55h26l-41 63h58l-6 29h35l-5-29h55l-40-63h24l-35-55h14z" fill="#24523a" stroke="#72936a" stroke-width="2"/>
+            <path d="M395 310q21 12 42 0m-55 49q34 16 67 0m-83 53q49 19 98 0" fill="none" stroke="#ddbd74" stroke-width="3"/>
+            <g fill="#f8d689" class="light"><circle cx="415" cy="253" r="7"/><circle cx="405" cy="296" r="4"/><circle cx="429" cy="319" r="4"/><circle cx="391" cy="351" r="4"/><circle cx="438" cy="376" r="4"/><circle cx="379" cy="406" r="4"/><circle cx="423" cy="413" r="4"/></g>
+            <g fill="#ad5c59"><circle cx="416" cy="333" r="4"/><circle cx="403" cy="379" r="5"/><circle cx="450" cy="405" r="4"/></g>
+          </svg>
+          <div class="snow" id="snow" aria-hidden="true"></div>
+          <figure class="print" id="print">
+            <img id="photo" src="photos/cute-selfie.jpg" alt="Roxi and Dawid together outdoors">
+            <figcaption id="caption">You and me, my favourite company.</figcaption>
+            <div class="photo-nav" id="photo-nav" hidden>
+              <button id="prev-photo" aria-label="Previous funny photo">‹</button>
+              <span id="photo-count" aria-live="polite">1 / 2</span>
+              <button id="next-photo" aria-label="Next funny photo">›</button>
+            </div>
+          </figure>
+          <svg id="castle" class="gift-art" viewBox="0 0 360 280" role="img" aria-label="A golden castle under Christmas stars" hidden>
+            <g fill="#f4d489" class="light"><path d="m48 35 3 8 8 3-8 3-3 8-3-8-8-3 8-3zm245 3 3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/><circle cx="252" cy="25" r="3"/></g>
+            <path d="M48 230v-91h45v-32h34v36h38V79h41v64h39v-36h34v32h34v91z" fill="#d4a778" stroke="#ffe4ae" stroke-width="3"/>
+            <path d="m41 139 29-52 29 52zm78-32 25-48 25 48zm39-28 28-63 28 63zm81 28 23-48 24 48zm39 32 18-48 24 48z" fill="#944c50" stroke="#f3cf8e" stroke-width="3"/>
+            <path d="M163 230v-43a22 22 0 0 1 44 0v43z" fill="#264638" stroke="#ffe4ae" stroke-width="3"/>
+            <g fill="#fff0b9" class="light"><path d="M63 152h13v20H63zm42-24h12v19h-12zm73-28h14v24h-14zm79 26h12v20h-12zm35 26h12v20h-12z"/></g>
+            <path d="M30 232h300" stroke="#edcb86" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+          <span class="art-label" id="art-label">A Christmas keepsake</span>
+        </div>
       </div>
-      <div class="snow" id="snow" aria-hidden="true"></div>
-
-      <article class="scene-content active" data-step="0">
-        <div class="copy"><p class="eyebrow">Christmas Eve / little film loading</p><h1>Our first Christmas<br>just us two.</h1><p>A tiny recap of us, followed by one last present. Ready?</p><p class="small">Three little scenes. Your next click starts the film.</p></div>
-        <div aria-hidden="true"></div>
-      </article>
-
-      <article class="scene-content" data-step="1">
-        <div class="copy"><p class="eyebrow">Scene 01 / highly dignified</p><h1>Peak glamour.</h1><p>Proof that we can turn literally any place into a date night.</p><p class="small">Tap the arrows on the photo for another exhibit.</p></div>
-        <figure class="photo-frame"><img id="funny-photo" src="photos/funny-ballpit.jpg" alt="Roxi and Dawid laughing together in a ball pit"><figcaption class="photo-caption" id="funny-caption">The extremely serious ball-pit portrait.</figcaption><div class="gallery-buttons"><button class="circle" id="photo-prev" aria-label="Previous funny photo">‹</button><button class="circle" id="photo-next" aria-label="Next funny photo">›</button></div></figure>
-      </article>
-
-      <article class="scene-content" data-step="2">
-        <div class="copy"><p class="eyebrow">Scene 02 / my favourite view</p><h1>Just us,<br>being us.</h1><p>My favourite part of all our adventures is getting to do them with you.</p></div>
-        <figure class="photo-frame"><img src="photos/cute-selfie.jpg" alt="Roxi and Dawid smiling together outdoors"><figcaption class="photo-caption">A very good day, with my favourite person.</figcaption></figure>
-      </article>
-
-      <div class="gift-scene" id="gift-scene" aria-hidden="true">
-        <svg class="castle" viewBox="0 0 360 280" role="img" aria-label="A glowing fairytale castle at night"><defs><linearGradient id="stone" x2="0" y2="1"><stop stop-color="#f6dd9e"/><stop offset="1" stop-color="#bd8c5a"/></linearGradient></defs><path d="M65 230V116h42V80h33v53h35V57h40v76h35V81h34v35h42v114z" fill="url(#stone)" stroke="#fff0c7" stroke-width="4"/><path d="M59 116 86 66l27 50M129 82l25-48 25 48M204 58l31-52 29 52M266 82l24-48 25 48" fill="#a34f54" stroke="#f5d892" stroke-width="4"/><path d="M157 230v-53a24 24 0 0 1 48 0v53" fill="#17271e" stroke="#fff0c7" stroke-width="3"/><g fill="#f4db9a"><path d="M82 138h14v23H82zM128 105h15v23h-15zM213 88h15v26h-15zM277 106h15v22h-15zM313 138h14v23h-14z"/><circle cx="180" cy="145" r="5"/><circle cx="180" cy="155" r="5"/><circle cx="180" cy="165" r="5"/></g><path d="m210 25 7-17 7 17 18 2-14 11 4 18-15-10-15 10 4-18-14-11z" fill="#fff2bd" stroke="#fff8e5" stroke-width="2"/></svg>
-        <div class="gift-box" aria-hidden="true"></div>
-        <div class="gift-copy" id="gift-copy"><p class="eyebrow">Final scene / gift unlocked</p><h1>Merry Christmas,<br>bebule.</h1><p>I love you. For our first Christmas just the two of us, I wanted to give us another adventure together.</p><div class="ticket"><small>One magical day for two</small><h2>Disneyland Paris</h2></div><p class="signature">Love, Dawid</p><button class="restart" id="restart">Watch it again</button></div>
-      </div>
-
-      <div class="controls"><button class="button" id="next">Start the film <span aria-hidden="true">→</span></button><span class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></span><span class="progress" id="progress">START / 03</span></div>
+      <footer class="navigation">
+        <div class="chapters" aria-label="Story progress">
+          <span class="chapter current"></span><span class="chapter"></span><span class="chapter"></span><span class="chapter"></span>
+          <span class="count" id="count">01 / 04</span>
+        </div>
+        <div class="actions">
+          <button class="back" id="back" hidden>Back</button>
+          <button class="primary" id="next">Start our story <span aria-hidden="true">→</span></button>
+        </div>
+      </footer>
     </section>
+    <div class="foot"><span>Our first Christmas together</span><span>Made with love, Dawid</span></div>
   </main>
   <script>
-    const scenes=[...document.querySelectorAll('.scene-content')], dots=[...document.querySelectorAll('.dots i')], next=document.getElementById('next'), progress=document.getElementById('progress'), giftScene=document.getElementById('gift-scene'), giftCopy=document.getElementById('gift-copy');
-    let step=0, funnyIndex=0;
-    const funnyPhotos=[{src:'photos/funny-ballpit.jpg',caption:'The extremely serious ball-pit portrait.'},{src:'photos/funny-shop.jpg',caption:'And an equally normal shopping trip.'}];
-    function showStep(n){step=n;scenes.forEach((s,i)=>s.classList.toggle('active',i===n));dots.forEach((d,i)=>d.classList.toggle('on',i===n));giftScene.classList.toggle('active',n===3);giftScene.setAttribute('aria-hidden',n===3?'false':'true');giftCopy.classList.toggle('active',n===3);progress.textContent=n===0?'START / 03':n<3?`0${n} / 03`:'GIFT / 03';next.hidden=n===3;if(n===0)next.innerHTML='Start the film <span aria-hidden="true">→</span>';if(n===1)next.innerHTML='Next scene <span aria-hidden="true">→</span>';if(n===2)next.innerHTML='Open the last present <span aria-hidden="true">→</span>'}
-    next.addEventListener('click',()=>showStep(Math.min(3,step+1)));
-    function changeFunny(delta){funnyIndex=(funnyIndex+delta+funnyPhotos.length)%funnyPhotos.length;const p=funnyPhotos[funnyIndex],img=document.getElementById('funny-photo');img.style.opacity=0;setTimeout(()=>{img.src=p.src;document.getElementById('funny-caption').textContent=p.caption;img.style.opacity=1},170)}
-    document.getElementById('photo-prev').addEventListener('click',()=>changeFunny(-1));document.getElementById('photo-next').addEventListener('click',()=>changeFunny(1));document.getElementById('restart').addEventListener('click',()=>showStep(0));
-    for(let i=0;i<44;i++){const f=document.createElement('i');f.className='flake';f.style.setProperty('--x',`${Math.random()*100}%`);f.style.setProperty('--size',`${2+Math.random()*4}px`);f.style.setProperty('--speed',`${7+Math.random()*9}s`);f.style.setProperty('--delay',`${-Math.random()*12}s`);document.getElementById('snow').appendChild(f)}
+    const photos = {
+      cute: {src: 'photos/cute-selfie.jpg', alt: 'Roxi and Dawid together outdoors', caption: 'You and me, my favourite company.'},
+      funny: [
+        {src: 'photos/funny-ballpit.jpg', alt: 'Roxi and Dawid in a ball pit', caption: 'A very serious ball pit adventure.'},
+        {src: 'photos/funny-shop.jpg', alt: 'Roxi and Dawid on a shopping trip', caption: 'Just an ordinary shopping trip. Obviously.'}
+      ]
+    };
+    const pages = [
+      {label: 'A little Christmas story', title: 'Our first Christmas.', text: 'Just you and me this Christmas, bebule. I made you a little something to celebrate it.', action: 'Start our story', photo: photos.cute},
+      {label: '01 / The funny bits', title: 'Never a dull moment.', text: 'I love how we can make each other laugh, even when we’re doing something completely ridiculous.', action: 'Next chapter', photo: photos.funny[0]},
+      {label: '02 / Just us', title: 'My favourite person.', text: 'The little moments with you are the ones I keep coming back to. I’m so happy we get to spend Christmas together.', action: 'Open your present', photo: photos.cute},
+      {label: '03 / Your present', title: 'Merry Christmas, bebule.', text: 'I love you. For our first Christmas just the two of us, I wanted to give you something we can look forward to together.', action: 'Watch again'}
+    ];
+    let step = 0, photoIndex = 0;
+    const el = id => document.getElementById(id);
+    function setPhoto(photo) {
+      el('photo').src = photo.src;
+      el('photo').alt = photo.alt;
+      el('caption').textContent = photo.caption;
+    }
+    function render(moveFocus = true) {
+      const page = pages[step];
+      el('eyebrow').textContent = page.label;
+      el('heading').textContent = page.title;
+      el('description').textContent = page.text;
+      el('next').textContent = page.action + (step === 3 ? ' ↻' : ' →');
+      el('back').hidden = step === 0;
+      el('print').hidden = step === 3;
+      el('castle').hidden = step !== 3;
+      el('ticket').hidden = step !== 3;
+      el('sign').hidden = step !== 3;
+      el('photo-nav').hidden = step !== 1;
+      el('art-label').textContent = step === 3 ? 'For the two of us' : 'A Christmas keepsake';
+      el('count').textContent = `0${step + 1} / 04`;
+      document.querySelectorAll('.chapter').forEach((bar, i) => bar.classList.toggle('current', i <= step));
+      if (step === 1) setPhoto(photos.funny[photoIndex]);
+      else if (page.photo) setPhoto(page.photo);
+      el('photo-count').textContent = `${photoIndex + 1} / ${photos.funny.length}`;
+      el('scene').classList.remove('enter');
+      void el('scene').offsetWidth;
+      el('scene').classList.add('enter');
+      if (moveFocus) el('heading').focus({preventScroll: true});
+    }
+    function changePhoto(delta) {
+      photoIndex = (photoIndex + delta + photos.funny.length) % photos.funny.length;
+      setPhoto(photos.funny[photoIndex]);
+      el('photo-count').textContent = `${photoIndex + 1} / ${photos.funny.length}`;
+    }
+    el('next').addEventListener('click', () => { step = (step + 1) % pages.length; if (step === 0) photoIndex = 0; render(); });
+    el('back').addEventListener('click', () => { step = Math.max(0, step - 1); render(); });
+    el('prev-photo').addEventListener('click', () => changePhoto(-1));
+    el('next-photo').addEventListener('click', () => changePhoto(1));
+    for (let i = 0; i < 30; i++) {
+      const flake = document.createElement('i');
+      flake.className = 'flake';
+      flake.style.setProperty('--x', `${Math.random() * 100}%`);
+      flake.style.setProperty('--size', `${2 + Math.random() * 3}px`);
+      flake.style.setProperty('--speed', `${8 + Math.random() * 8}s`);
+      flake.style.setProperty('--delay', `${-Math.random() * 15}s`);
+      el('snow').appendChild(flake);
+    }
+    render(false);
   </script>
 </body>
 </html>
