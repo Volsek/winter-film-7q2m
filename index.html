@@ -114,12 +114,12 @@
         <div class="copy" aria-live="polite" aria-atomic="true">
           <p class="eyebrow" id="eyebrow">A little Christmas story</p>
           <h1 id="heading" tabindex="-1">Our first Christmas.</h1>
-          <p class="copy-text" id="description">Just you and me this Christmas, bebule. I made you a little something to celebrate it.</p>
+          <p class="copy-text" id="description">Our first Christmas with just the two of us. I’ve got a present for you.</p>
           <p class="sign" id="sign" hidden>Love, Dawid</p>
           <div class="ticket" id="ticket" hidden>
             <span class="caption-tag">Your Christmas gift</span>
             <h2>Disneyland Paris</h2>
-            <p>Two tickets for Roxi and Dawid</p>
+            <p>Two tickets for Roxi and Dawid · January</p>
           </div>
         </div>
         <div class="art">
@@ -173,7 +173,7 @@
         </div>
       </footer>
     </section>
-    <div class="foot"><span>Our first Christmas together</span><span>Made with love, Dawid</span></div>
+    <div class="foot"><span>Our first Christmas together</span><span>Dawid</span></div>
   </main>
   <script>
     const photos = {
@@ -185,9 +185,9 @@
     };
     const pages = [
       {label: 'A little Christmas story', title: 'Our first Christmas.', text: 'Just you and me this Christmas, bebule. I made you a little something to celebrate it.', action: 'Start our story', photo: photos.cute},
-      {label: '01 / The funny bits', title: 'Never a dull moment.', text: 'I love how we can make each other laugh, even when we’re doing something completely ridiculous.', action: 'Next chapter', photo: photos.funny[0]},
-      {label: '02 / Just us', title: 'My favourite person.', text: 'The little moments with you are the ones I keep coming back to. I’m so happy we get to spend Christmas together.', action: 'Open your present', photo: photos.cute},
-      {label: '03 / Your present', title: 'Merry Christmas, bebule.', text: 'I love you. For our first Christmas just the two of us, I wanted to give you something we can look forward to together.', action: 'Watch again'}
+      {label: '01 / The funny bits', title: 'Never a dull moment.', text: 'A few favourites. Some of our best photos are also the least dignified.', action: 'Next chapter', photo: photos.funny[0]},
+      {label: '02 / Just us', title: 'You and me.', text: 'I’m glad we get to spend our first Christmas together. I love you.', action: 'Open your present', photo: photos.cute},
+      {label: '03 / Your present', title: 'Merry Christmas, bebule.', text: 'Roxi, I love you. For Christmas, I got us tickets to Disneyland Paris. We’re going in January.', action: 'Watch again'}
     ];
     let step = 0, photoIndex = 0;
     const el = id => document.getElementById(id);
