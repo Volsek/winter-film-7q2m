@@ -32,6 +32,9 @@
     .page { width: min(1120px, calc(100% - 48px)); margin: auto; padding: 28px 0; }
     .mast { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 22px; }
     .brand { display: flex; align-items: center; gap: 11px; font: 600 15px var(--serif); }
+    .countdown { display: flex; align-items: baseline; gap: 13px; color: var(--ink); }
+    .countdown-label { color: var(--berry); font-size: 10px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
+    .countdown-time { font: 600 18px var(--serif); font-variant-numeric: tabular-nums; white-space: nowrap; }
     .seal { display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid #b89a70; border-radius: 50%; color: var(--berry); font: 700 12px var(--serif); }
     .mast-note, .eyebrow, .chapter, .caption-tag, .count { font-size: 10px; font-weight: 650; letter-spacing: .16em; text-transform: uppercase; }
     .mast-note { color: var(--muted); text-align: right; }
@@ -98,6 +101,9 @@
       .page { width: min(100% - 24px, 520px); padding: 15px 0; }
       .mast { margin-bottom: 12px; }
       .mast-note { font-size: 8px; }
+      .countdown { align-items: flex-start; flex-direction: column; gap: 3px; }
+      .countdown-label { font-size: 8px; }
+      .countdown-time { font-size: 15px; }
       .book { border-radius: 17px; }
       .scene { display: flex; flex-direction: column-reverse; min-height: 0; }
       .art { min-height: 290px; }
@@ -123,7 +129,10 @@
 <body>
   <main class="page">
     <header class="mast">
-      <div class="brand"><span class="seal" aria-hidden="true">R + D</span> Roxi &amp; Dawid</div>
+      <div class="countdown" role="timer" aria-label="Countdown to Christmas Eve">
+        <span class="countdown-label">Countdown to Christmas Eve</span>
+        <span class="countdown-time" id="countdown-time" aria-live="off">-- days · --:--:--</span>
+      </div>
     </header>
     <section class="book" aria-label="Our Christmas story">
       <div class="scene enter" id="scene">
@@ -310,6 +319,20 @@
       flake.style.setProperty('--delay', `${-Math.random() * 15}s`);
       el('snow').appendChild(flake);
     }
+    function updateCountdown() {
+      const now = new Date();
+      const target = new Date(now.getFullYear(), 11, 24, 0, 0, 0);
+      if (now >= target) target.setFullYear(target.getFullYear() + 1);
+      const secondsLeft = Math.max(0, Math.floor((target - now) / 1000));
+      const days = Math.floor(secondsLeft / 86400);
+      const hours = Math.floor((secondsLeft % 86400) / 3600);
+      const minutes = Math.floor((secondsLeft % 3600) / 60);
+      const seconds = secondsLeft % 60;
+      el('countdown-time').textContent =
+        `${days} days · ${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
     render(false);
   </script>
 </body>
