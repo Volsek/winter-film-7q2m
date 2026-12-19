@@ -40,6 +40,7 @@
     .copy { padding: clamp(28px, 5.4vw, 66px); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
     .eyebrow { color: var(--berry); margin: 0 0 18px; }
     h1 { margin: 0; font: 400 clamp(43px, 5.8vw, 78px)/.98 var(--serif); letter-spacing: -.055em; }
+    .intro .copy-text { margin: 0; max-width: none; color: var(--ink); font: 400 clamp(32px, 4.8vw, 58px)/1.12 var(--serif); letter-spacing: -.045em; }
     .copy-text { margin: 23px 0 0; max-width: 390px; color: var(--muted); font-size: clamp(15px, 1.6vw, 18px); line-height: 1.65; }
     .sign { margin: 19px 0 0; color: var(--berry); font: italic 20px var(--serif); }
     .art { position: relative; min-height: 390px; display: grid; place-items: center; overflow: hidden; isolation: isolate; background: #234536; }
@@ -66,7 +67,7 @@
     .back { border: 1px solid var(--line); background: transparent; color: var(--ink); border-radius: 30px; padding: 11px 15px; }
     .primary { border: 0; border-radius: 30px; padding: 13px 21px; background: var(--pine); color: #fff6e5; font-weight: 650; font-size: 14px; transition: background .2s, transform .2s; }
     .primary:hover { background: #295642; transform: translateY(-1px); }
-    .foot { margin: 17px 3px 0; display: flex; justify-content: space-between; color: var(--muted); font-size: 12px; }
+    .foot { margin: 17px 3px 0; display: flex; justify-content: flex-end; color: var(--muted); font-size: 12px; }
     .enter .copy, .enter .print, .enter .gift-art { animation: arrive .55s ease both; }
     .enter .print { animation-name: photo-arrive; }
     @keyframes arrive { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
@@ -107,14 +108,13 @@
   <main class="page">
     <header class="mast">
       <div class="brand"><span class="seal" aria-hidden="true">R + D</span> Roxi &amp; Dawid</div>
-      <span class="mast-note">Christmas keepsake</span>
     </header>
     <section class="book" aria-label="Our Christmas story">
       <div class="scene enter" id="scene">
-        <div class="copy" aria-live="polite" aria-atomic="true">
-          <p class="eyebrow" id="eyebrow">A little Christmas story</p>
-          <h1 id="heading" tabindex="-1">Our first Christmas.</h1>
-          <p class="copy-text" id="description">Our first Christmas with just the two of us. I’ve got a present for you.</p>
+        <div class="copy intro" id="copy" aria-live="polite" aria-atomic="true">
+          <p class="eyebrow" id="eyebrow" hidden>A little Christmas story</p>
+          <h1 id="heading" tabindex="-1" hidden>Our first Christmas.</h1>
+          <p class="copy-text" id="description" tabindex="-1">I’ve got a present for you.</p>
           <p class="sign" id="sign" hidden>Love, Dawid</p>
           <div class="ticket" id="ticket" hidden>
             <span class="caption-tag">Your Christmas gift</span>
@@ -144,7 +144,7 @@
           <div class="snow" id="snow" aria-hidden="true"></div>
           <figure class="print" id="print">
             <img id="photo" src="photos/cute-selfie.jpg" alt="Roxi and Dawid together outdoors">
-            <figcaption id="caption">You and me, my favourite company.</figcaption>
+            <figcaption id="caption">Me and Bebule</figcaption>
             <div class="photo-nav" id="photo-nav" hidden>
               <button id="prev-photo" aria-label="Previous funny photo">‹</button>
               <span id="photo-count" aria-live="polite">1 / 2</span>
@@ -159,7 +159,6 @@
             <g fill="#fff0b9" class="light"><path d="M63 152h13v20H63zm42-24h12v19h-12zm73-28h14v24h-14zm79 26h12v20h-12zm35 26h12v20h-12z"/></g>
             <path d="M30 232h300" stroke="#edcb86" stroke-width="4" stroke-linecap="round"/>
           </svg>
-          <span class="art-label" id="art-label">A Christmas keepsake</span>
         </div>
       </div>
       <footer class="navigation">
@@ -169,22 +168,22 @@
         </div>
         <div class="actions">
           <button class="back" id="back" hidden>Back</button>
-          <button class="primary" id="next">Start our story <span aria-hidden="true">→</span></button>
+          <button class="primary" id="next">Start</button>
         </div>
       </footer>
     </section>
-    <div class="foot"><span>Our first Christmas together</span><span>Dawid</span></div>
+    <div class="foot"><span>Dawid</span></div>
   </main>
   <script>
     const photos = {
-      cute: {src: 'photos/cute-selfie.jpg', alt: 'Roxi and Dawid together outdoors', caption: 'You and me, my favourite company.'},
+      cute: {src: 'photos/cute-selfie.jpg', alt: 'Roxi and Dawid together outdoors', caption: 'Me and Bebule'},
       funny: [
         {src: 'photos/funny-ballpit.jpg', alt: 'Roxi and Dawid in a ball pit', caption: 'A very serious ball pit adventure.'},
         {src: 'photos/funny-shop.jpg', alt: 'Roxi and Dawid on a shopping trip', caption: 'Just an ordinary shopping trip. Obviously.'}
       ]
     };
     const pages = [
-      {label: 'A little Christmas story', title: 'Our first Christmas.', text: 'Our first Christmas with just the two of us. I’ve got a present for you.', action: 'Start our story', photo: photos.cute},
+      {label: 'A little Christmas story', title: 'Our first Christmas.', text: 'I’ve got a present for you.', action: 'Start', photo: photos.cute},
       {label: '01 / The funny bits', title: 'Never a dull moment.', text: 'A few favourites. Some of our best photos are also the least dignified.', action: 'Next chapter', photo: photos.funny[0]},
       {label: '02 / Just us', title: 'You and me.', text: 'I’m glad we get to spend our first Christmas together. I love you.', action: 'Open your present', photo: photos.cute},
       {label: '03 / Your present', title: 'Merry Christmas, bebule.', text: 'Roxi, I love you. For Christmas, I want to take you to Disneyland Paris in January. Let’s pick the days and book it together.', action: 'Watch again'}
@@ -198,17 +197,19 @@
     }
     function render(moveFocus = true) {
       const page = pages[step];
+      el('copy').classList.toggle('intro', step === 0);
+      el('eyebrow').hidden = step === 0;
+      el('heading').hidden = step === 0;
       el('eyebrow').textContent = page.label;
       el('heading').textContent = page.title;
       el('description').textContent = page.text;
-      el('next').textContent = page.action + (step === 3 ? ' ↻' : ' →');
+      el('next').textContent = page.action + (step === 0 ? '' : step === 3 ? ' ↻' : ' →');
       el('back').hidden = step === 0;
       el('print').hidden = step === 3;
       el('castle').hidden = step !== 3;
       el('ticket').hidden = step !== 3;
       el('sign').hidden = step !== 3;
       el('photo-nav').hidden = step !== 1;
-      el('art-label').textContent = step === 3 ? 'For the two of us' : 'A Christmas keepsake';
       el('count').textContent = `0${step + 1} / 04`;
       document.querySelectorAll('.chapter').forEach((bar, i) => bar.classList.toggle('current', i <= step));
       if (step === 1) setPhoto(photos.funny[photoIndex]);
@@ -217,7 +218,7 @@
       el('scene').classList.remove('enter');
       void el('scene').offsetWidth;
       el('scene').classList.add('enter');
-      if (moveFocus) el('heading').focus({preventScroll: true});
+      if (moveFocus) el(step === 0 ? 'description' : 'heading').focus({preventScroll: true});
     }
     function changePhoto(delta) {
       photoIndex = (photoIndex + delta + photos.funny.length) % photos.funny.length;
