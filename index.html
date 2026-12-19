@@ -50,7 +50,10 @@
     .print img { display: block; width: 100%; aspect-ratio: 4 / 4.1; object-fit: cover; background: #d9cbb5; }
     .print figcaption { color: #493c30; text-align: center; font: italic 15px/1.35 var(--serif); padding: 12px 3px 0; }
     .art-label { position: absolute; bottom: 14px; right: 16px; color: #f3dfb9; font: italic 14px var(--serif); }
-    .gift-art { width: min(80%, 350px); filter: drop-shadow(0 0 22px #f5ca7670); }
+    .gift-scene .art { background: radial-gradient(ellipse at 50% 65%, #6e665d 0%, #304653 38%, #182d39 76%); }
+    .gift-scene .room { opacity: 0; }
+    .gift-art { position: absolute; inset: 0; width: 100%; height: 100%; filter: none; }
+    .terms { margin: 18px 0 0; font-size: 11px; line-height: 1.5; color: var(--muted); font-style: italic; }
     .ticket { margin-top: 23px; border: 1px solid #c8ab78; border-radius: 10px; padding: 16px 20px; background: #fff8eb; width: 100%; max-width: 390px; }
     .ticket .caption-tag { color: var(--berry); }
     .ticket h2 { margin: 6px 0 0; font: 400 clamp(26px, 3vw, 38px) var(--serif); }
@@ -93,7 +96,7 @@
       .chapter { width: 16px; }
       .actions { margin-left: auto; }
       .foot { font-size: 10px; }
-      .gift-art { width: min(58%, 240px); }
+
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
@@ -118,6 +121,7 @@
             <h2>Disneyland Paris</h2>
             <p>January trip for Roxi and Dawid · Dates to choose together</p>
           </div>
+          <p class="terms" id="terms" hidden>Terms &amp; conditions: Santa accepts tips in booty. Ho ho ho.</p>
         </div>
         <div class="art">
           <svg class="room" viewBox="0 0 500 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -143,13 +147,35 @@
             <img id="photo" src="photos/cute-selfie.jpg" alt="Roxi and Dawid together outdoors">
             <figcaption id="caption">Me and Bebule</figcaption>
           </figure>
-          <svg id="castle" class="gift-art" viewBox="0 0 360 280" role="img" aria-label="A golden castle under Christmas stars" hidden>
-            <g fill="#f4d489" class="light"><path d="m48 35 3 8 8 3-8 3-3 8-3-8-8-3 8-3zm245 3 3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/><circle cx="252" cy="25" r="3"/></g>
-            <path d="M48 230v-91h45v-32h34v36h38V79h41v64h39v-36h34v32h34v91z" fill="#d4a778" stroke="#ffe4ae" stroke-width="3"/>
-            <path d="m41 139 29-52 29 52zm78-32 25-48 25 48zm39-28 28-63 28 63zm81 28 23-48 24 48zm39 32 18-48 24 48z" fill="#944c50" stroke="#f3cf8e" stroke-width="3"/>
-            <path d="M163 230v-43a22 22 0 0 1 44 0v43z" fill="#264638" stroke="#ffe4ae" stroke-width="3"/>
-            <g fill="#fff0b9" class="light"><path d="M63 152h13v20H63zm42-24h12v19h-12zm73-28h14v24h-14zm79 26h12v20h-12zm35 26h12v20h-12z"/></g>
-            <path d="M30 232h300" stroke="#edcb86" stroke-width="4" stroke-linecap="round"/>
+          <svg id="castle" class="gift-art" viewBox="0 0 500 520" preserveAspectRatio="xMidYMid meet" role="img" aria-label="An illustration of the pink Sleeping Beauty Castle at Disneyland Paris beneath Christmas fireworks" hidden>
+            <defs>
+              <linearGradient id="stone" x2="1" y2="1"><stop stop-color="#f4c7bb"/><stop offset=".55" stop-color="#dc9299"/><stop offset="1" stop-color="#a85e79"/></linearGradient>
+              <linearGradient id="roof" x2="1" y2="1"><stop stop-color="#83b6cf"/><stop offset=".5" stop-color="#487da8"/><stop offset="1" stop-color="#294d7e"/></linearGradient>
+              <radialGradient id="glow"><stop stop-color="#ffe2a0" stop-opacity=".55"/><stop offset="1" stop-color="#ffe2a0" stop-opacity="0"/></radialGradient>
+            </defs>
+            <ellipse cx="250" cy="337" rx="222" ry="169" fill="url(#glow)"/>
+            <g stroke="#f4cf89" stroke-width="2" stroke-linecap="round" opacity=".9">
+              <g transform="translate(104 113)"><path d="M0 -12v-32M8 -9l22-24M12 0h32M8 9l23 23M0 12v30M-8 9l-22 24M-12 0h-30M-8-9l-22-24"/></g>
+              <g transform="translate(394 90)"><path d="M0 -9v-25M7 -7l18-18M10 0h25M7 7l18 18M0 10v24M-7 7l-18 18M-10 0h-24M-7-7l-18-18"/></g>
+            </g>
+            <g fill="#f6dca5"><circle cx="104" cy="113" r="4"/><circle cx="394" cy="90" r="3"/><circle cx="211" cy="49" r="2"/><circle cx="326" cy="66" r="2"/><circle cx="55" cy="183" r="2"/><circle cx="447" cy="157" r="2"/><circle cx="154" cy="64" r="2"/></g>
+            <path d="M0 442 Q95 414 172 436 T330 433 T500 437 V520 H0Z" fill="#233d3a"/>
+            <g stroke="#9c6375" stroke-width="2" stroke-linejoin="round">
+              <path d="M63 416v-85h52v-29h48v24h50v-73h70v73h54v-24h48v29h51v85z" fill="url(#stone)"/>
+              <path d="M76 334v-43h30v43m25-29v-52h31v52m60-51v-81h48v81m63 51v-52h31v52m29 29v-43h30v43" fill="url(#stone)"/>
+              <path d="M70 292l21-45 21 45zm54-39 23-53 23 53zm89-80 33-79 33 79zm113 80 23-53 23 53zm59 39 21-45 21 45z" fill="url(#roof)"/>
+              <path d="M147 201v-17m99-89V69m103 132v-17m-258 64v-14m315 14v-14" stroke="#eac78b"/>
+              <path d="M246 70l20 6-20 7zM147 185l13 4-13 5zM349 185l13 4-13 5z" fill="#e6b66f"/>
+              <path d="M183 416v-77h28v-24h68v24h34v77z" fill="url(#stone)"/>
+              <path d="M216 416v-36a29 29 0 0 1 58 0v36z" fill="#344659" stroke="#f1c298" stroke-width="4"/>
+            </g>
+            <g fill="#ffe2a4" stroke="#a96c77" stroke-width="2">
+              <path d="M84 311v-12a7 7 0 0 1 14 0v12zm55-23v-16a8 8 0 0 1 16 0v16zm96-77v-21a11 11 0 0 1 22 0v21zm106 77v-16a8 8 0 0 1 16 0v16zm58 23v-12a7 7 0 0 1 14 0v12z"/>
+              <path d="M91 369v-16a7 7 0 0 1 14 0v16zm65-9v-18a8 8 0 0 1 16 0v18zm162 0v-18a8 8 0 0 1 16 0v18zm70 9v-16a7 7 0 0 1 14 0v16z"/>
+            </g>
+            <path d="M58 418h383" stroke="#f0c896" stroke-width="5" stroke-linecap="round"/>
+            <path d="M208 421q37 24 73 0l41 99H169z" fill="#89746d" opacity=".65"/>
+            <g fill="#f2cf8c"><circle cx="65" cy="422" r="3"/><circle cx="117" cy="424" r="3"/><circle cx="369" cy="424" r="3"/><circle cx="432" cy="422" r="3"/></g>
           </svg>
         </div>
       </div>
@@ -198,7 +224,9 @@
       el('next').textContent = page.action + (step === 0 ? '' : step === 3 ? ' ↻' : ' →');
       el('back').hidden = step === 0;
       el('print').hidden = step === 3;
-      el('castle').hidden = step !== 3;
+      el('castle').toggleAttribute('hidden', step !== 3);
+      el('scene').classList.toggle('gift-scene', step === 3);
+      el('terms').hidden = step !== 3;
       el('ticket').hidden = step !== 3;
       el('sign').hidden = step !== 3;
       el('count').textContent = `0${step + 1} / 04`;
