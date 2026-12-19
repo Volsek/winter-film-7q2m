@@ -49,9 +49,6 @@
     .print { position: relative; width: min(75%, 330px); margin: 0; padding: 9px 9px 15px; background: #fff7e8; box-shadow: 0 18px 36px #07170f88; transform: rotate(2.5deg); }
     .print img { display: block; width: 100%; aspect-ratio: 4 / 4.1; object-fit: cover; background: #d9cbb5; }
     .print figcaption { color: #493c30; text-align: center; font: italic 15px/1.35 var(--serif); padding: 12px 3px 0; }
-    .photo-nav { display: flex; justify-content: center; align-items: center; gap: 12px; margin-top: 9px; }
-    .photo-nav button { width: 32px; height: 32px; border: 1px solid #cabda6; border-radius: 50%; background: transparent; color: var(--ink); font-size: 20px; line-height: 1; }
-    .photo-nav span { color: var(--muted); font-size: 11px; }
     .art-label { position: absolute; bottom: 14px; right: 16px; color: #f3dfb9; font: italic 14px var(--serif); }
     .gift-art { width: min(80%, 350px); filter: drop-shadow(0 0 22px #f5ca7670); }
     .ticket { margin-top: 23px; border: 1px solid #c8ab78; border-radius: 10px; padding: 16px 20px; background: #fff8eb; width: 100%; max-width: 390px; }
@@ -145,11 +142,6 @@
           <figure class="print" id="print">
             <img id="photo" src="photos/cute-selfie.jpg" alt="Roxi and Dawid together outdoors">
             <figcaption id="caption">Me and Bebule</figcaption>
-            <div class="photo-nav" id="photo-nav" hidden>
-              <button id="prev-photo" aria-label="Previous funny photo">‹</button>
-              <span id="photo-count" aria-live="polite">1 / 2</span>
-              <button id="next-photo" aria-label="Next funny photo">›</button>
-            </div>
           </figure>
           <svg id="castle" class="gift-art" viewBox="0 0 360 280" role="img" aria-label="A golden castle under Christmas stars" hidden>
             <g fill="#f4d489" class="light"><path d="m48 35 3 8 8 3-8 3-3 8-3-8-8-3 8-3zm245 3 3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/><circle cx="252" cy="25" r="3"/></g>
@@ -178,17 +170,16 @@
     const photos = {
       cute: {src: 'photos/cute-selfie.jpg', alt: 'Roxi and Dawid together outdoors', caption: 'Me and Bebule'},
       funny: [
-        {src: 'photos/funny-ballpit.jpg', alt: 'Roxi and Dawid in a ball pit', caption: 'A very serious ball pit adventure.'},
-        {src: 'photos/funny-shop.jpg', alt: 'Roxi and Dawid on a shopping trip', caption: 'Just an ordinary shopping trip. Obviously.'}
+        {src: 'photos/funny-ballpit.jpg', alt: 'Roxi and Dawid in a ball pit', caption: 'A lovely pair of balls.'},
       ]
     };
     const pages = [
       {label: 'A little Christmas story', title: 'Our first Christmas.', text: 'I’ve got a present for you.', action: 'Start', photo: photos.cute},
-      {label: '01 / The funny bits', title: 'Never a dull moment.', text: 'A few favourites. Some of our best photos are also the least dignified.', action: 'Next chapter', photo: photos.funny[0]},
+      {label: '01 / The funny bits', title: 'A lovely pair.', text: 'Somehow, in a ball pit full of balls, we managed to look like a pair of testicles.', action: 'Next chapter', photo: photos.funny[0]},
       {label: '02 / Just us', title: 'You and me.', text: 'I’m glad we get to spend our first Christmas together. I love you.', action: 'Open your present', photo: photos.cute},
       {label: '03 / Your present', title: 'Merry Christmas, bebule.', text: 'Roxi, I love you. For Christmas, I want to take you to Disneyland Paris in January. Let’s pick the days and book it together.', action: 'Watch again'}
     ];
-    let step = 0, photoIndex = 0;
+    let step = 0;
     const el = id => document.getElementById(id);
     function setPhoto(photo) {
       el('photo').src = photo.src;
@@ -209,26 +200,16 @@
       el('castle').hidden = step !== 3;
       el('ticket').hidden = step !== 3;
       el('sign').hidden = step !== 3;
-      el('photo-nav').hidden = step !== 1;
       el('count').textContent = `0${step + 1} / 04`;
       document.querySelectorAll('.chapter').forEach((bar, i) => bar.classList.toggle('current', i <= step));
-      if (step === 1) setPhoto(photos.funny[photoIndex]);
-      else if (page.photo) setPhoto(page.photo);
-      el('photo-count').textContent = `${photoIndex + 1} / ${photos.funny.length}`;
+      if (page.photo) setPhoto(page.photo);
       el('scene').classList.remove('enter');
       void el('scene').offsetWidth;
       el('scene').classList.add('enter');
       if (moveFocus) el(step === 0 ? 'description' : 'heading').focus({preventScroll: true});
     }
-    function changePhoto(delta) {
-      photoIndex = (photoIndex + delta + photos.funny.length) % photos.funny.length;
-      setPhoto(photos.funny[photoIndex]);
-      el('photo-count').textContent = `${photoIndex + 1} / ${photos.funny.length}`;
-    }
-    el('next').addEventListener('click', () => { step = (step + 1) % pages.length; if (step === 0) photoIndex = 0; render(); });
+    el('next').addEventListener('click', () => { step = (step + 1) % pages.length; render(); });
     el('back').addEventListener('click', () => { step = Math.max(0, step - 1); render(); });
-    el('prev-photo').addEventListener('click', () => changePhoto(-1));
-    el('next-photo').addEventListener('click', () => changePhoto(1));
     for (let i = 0; i < 30; i++) {
       const flake = document.createElement('i');
       flake.className = 'flake';
