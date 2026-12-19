@@ -112,7 +112,7 @@
     <section class="book" aria-label="Our Christmas story">
       <div class="scene enter" id="scene">
         <div class="copy intro" id="copy" aria-live="polite" aria-atomic="true">
-          <p class="eyebrow" id="eyebrow" hidden>A little Christmas story</p>
+          <p class="eyebrow" id="eyebrow">Stage 0: Welcome</p>
           <h1 id="heading" tabindex="-1" hidden>Our first Christmas.</h1>
           <p class="copy-text" id="description" tabindex="-1">I’ve got a present for you.</p>
           <p class="sign" id="sign" hidden>Love, Dawid</p>
@@ -201,10 +201,10 @@
     };
     const roxiPhoto = {src: 'photos/roxi-cap.svg', alt: 'Roxi wearing a colourful propeller hat', caption: 'Roxi in her thinking cap.'};
     const pages = [
-      {label: 'A little Christmas story', title: 'Our first Christmas.', text: 'I’ve got a present for you.', action: 'Start', photo: photos.cute},
-      {label: '01 / Getting ready', title: 'Let’s put a smile on your face first.', text: 'Just two testicles chilling in a tub', action: 'Next chapter', photo: photos.funny[0]},
-      {label: '02 / Just us', title: 'I can’t see you smiling, cutie.', text: 'Get ready to open your present.', action: 'Open your present', photo: roxiPhoto},
-      {label: '03 / Your present', title: 'Merry Christmas, bebule.', text: 'Roxi, I love you. For Christmas, I want to take you to Disneyland Paris in January. Let’s pick the days and book it together.', action: 'Watch again'}
+      {label: 'Stage 0: Welcome', title: 'Our first Christmas.', text: 'I’ve got a present for you.', action: 'Start', photo: photos.cute},
+      {label: 'Stage 1: Smile', title: 'Let’s put a smile on your face first.', text: 'Just two testicles chilling in a tub', action: 'Next chapter', photo: photos.funny[0]},
+      {label: 'Stage 3: No smile detected', title: 'I can’t see you smiling, cutie.', text: 'Get ready to open your present.', action: 'Open your present', photo: roxiPhoto},
+      {label: 'Stage 4: Your present', title: 'Merry Christmas, bebule.', text: 'Roxi, I love you. For Christmas, I want to take you to Disneyland Paris in January. Let’s pick the days and book it together.', action: 'Watch again'}
     ];
     let step = 0;
     const el = id => document.getElementById(id);
@@ -216,7 +216,7 @@
     function render(moveFocus = true) {
       const page = pages[step];
       el('copy').classList.toggle('intro', step === 0);
-      el('eyebrow').hidden = step === 0;
+      el('eyebrow').hidden = false;
       el('heading').hidden = step === 0;
       el('eyebrow').textContent = page.label;
       el('heading').textContent = page.title;
