@@ -66,6 +66,15 @@
     .actions { display: flex; align-items: center; gap: 10px; }
     .back { border: 1px solid var(--line); background: transparent; color: var(--ink); border-radius: 30px; padding: 11px 15px; }
     .primary { border: 0; border-radius: 30px; padding: 13px 21px; background: var(--pine); color: #fff6e5; font-weight: 650; font-size: 14px; transition: background .2s, transform .2s; }
+    .sensor { width: min(90vw, 360px); border: 1px solid #c9b99f; border-radius: 20px; padding: 26px; background: var(--paper); color: var(--ink); box-shadow: 0 16px 55px #142d2355; }
+    .sensor::backdrop { background: #142d2399; backdrop-filter: blur(3px); }
+    .sensor h2 { font: 400 32px/1.1 var(--serif); margin: 14px 0 8px; }
+    .sensor p { color: var(--muted); line-height: 1.5; font-size: 14px; }
+    .sensor-visual { position: relative; width: 86px; height: 86px; border: 2px solid #78947e; border-radius: 18px; display: grid; place-items: center; overflow: hidden; background: #dbe5d5; font-size: 40px; }
+    .sensor-visual::after { content: ''; position: absolute; left: 0; right: 0; height: 3px; background: #35744d; box-shadow: 0 0 12px #35744d; opacity: 0; }
+    .sensor.scanning .sensor-visual::after { opacity: 1; animation: scan-line .7s ease-in-out infinite alternate; }
+    @keyframes scan-line { from { top: 4%; } to { top: 94%; } }
+    .sensor-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
     .primary:hover { background: #295642; transform: translateY(-1px); }
     .foot { margin: 17px 3px 0; display: flex; justify-content: flex-end; color: var(--muted); font-size: 12px; }
     .enter .copy, .enter .print, .enter .gift-art { animation: arrive .55s ease both; }
@@ -192,6 +201,16 @@
     </section>
     <div class="foot"><span>Dawid</span></div>
   </main>
+  <dialog class="sensor" id="sensor" aria-labelledby="sensor-title" aria-describedby="sensor-note">
+    <div class="sensor-visual" aria-hidden="true">☺</div>
+    <h2 id="sensor-title">Smile scanner</h2>
+    <p id="sensor-note">Show us a smile to unlock your present.</p>
+    <p id="sensor-status" role="status">Simulated sensor ready</p>
+    <div class="sensor-actions">
+      <button class="primary" id="smile-confirm">I’m smiling</button>
+      <button class="back" id="sensor-cancel">Cancel</button>
+    </div>
+  </dialog>
   <script>
     const photos = {
       cute: {src: 'photos/cute-selfie.jpg', alt: 'Roxi and Dawid together outdoors', caption: 'Me and Bebule'},
@@ -221,7 +240,7 @@
       el('eyebrow').textContent = page.label;
       el('heading').textContent = page.title;
       el('description').textContent = page.text;
-      el('next').textContent = page.action + (step === 0 ? '' : step === 3 ? ' ↻' : ' →');
+      el('next').textContent = (step === 2 ? '🔒 ' : '') + page.action + (step === 0 ? '' : step === 3 ? ' ↻' : ' →');
       el('back').hidden = step === 0;
       el('print').hidden = step === 3;
       el('castle').toggleAttribute('hidden', step !== 3);
@@ -237,7 +256,36 @@
       el('scene').classList.add('enter');
       if (moveFocus) el(step === 0 ? 'description' : 'heading').focus({preventScroll: true});
     }
-    el('next').addEventListener('click', () => { step = (step + 1) % pages.length; render(); });
+    let scanTimer;
+    const sensor = el('sensor');
+    el('next').addEventListener('click', () => {
+      if (step === 2) {
+        el('sensor-status').textContent = 'Simulated sensor ready';
+        el('smile-confirm').disabled = false;
+        sensor.showModal();
+        return;
+      }
+      step = (step + 1) % pages.length;
+      render();
+    });
+    el('smile-confirm').addEventListener('click', () => {
+      sensor.classList.add('scanning');
+      el('sensor-status').textContent = 'Scanning smile…';
+      el('smile-confirm').disabled = true;
+      scanTimer = setTimeout(() => {
+        el('sensor-status').textContent = 'Smile detected. Unlocked!';
+        scanTimer = setTimeout(() => {
+          sensor.close();
+          step = 3;
+          render();
+        }, 650);
+      }, 1200);
+    });
+    el('sensor-cancel').addEventListener('click', () => sensor.close());
+    sensor.addEventListener('close', () => {
+      clearTimeout(scanTimer);
+      sensor.classList.remove('scanning');
+    });
     el('back').addEventListener('click', () => { step = Math.max(0, step - 1); render(); });
     for (let i = 0; i < 30; i++) {
       const flake = document.createElement('i');
