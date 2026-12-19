@@ -43,6 +43,7 @@
     .intro .copy-text { margin: 0; max-width: none; color: var(--ink); font: 400 clamp(32px, 4.8vw, 58px)/1.12 var(--serif); letter-spacing: -.045em; }
     .copy-text { margin: 23px 0 0; max-width: 390px; color: var(--muted); font-size: clamp(15px, 1.6vw, 18px); line-height: 1.65; }
     .sign { margin: 19px 0 0; color: var(--berry); font: italic 20px var(--serif); }
+    .sign small { display: block; margin-top: 3px; font-size: 13px; }
     .art { position: relative; min-height: 390px; display: grid; place-items: center; overflow: hidden; isolation: isolate; background: #234536; }
     .room { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -2; }
     .art::after { position: absolute; inset: 0; z-index: -1; content: ''; background: radial-gradient(ellipse at center, transparent 35%, #10281f66); pointer-events: none; }
@@ -124,7 +125,7 @@
           <p class="eyebrow" id="eyebrow">Stage 0: Welcome</p>
           <h1 id="heading" tabindex="-1" hidden>Our first Christmas.</h1>
           <p class="copy-text" id="description" tabindex="-1">I’ve got a present for you.</p>
-          <p class="sign" id="sign" hidden>Love, Dawid</p>
+          <p class="sign" id="sign" hidden>Love, Dawid<small>(aka Polonez)</small></p>
           <div class="ticket" id="ticket" hidden>
             <span class="caption-tag">Your Christmas gift</span>
             <h2>Disneyland Paris</h2>
@@ -205,7 +206,7 @@
     <div class="sensor-visual" aria-hidden="true">☺</div>
     <h2 id="sensor-title">Smile scanner</h2>
     <p id="sensor-note">Show us a smile to unlock your present.</p>
-    <p id="sensor-status" role="status">Simulated sensor ready</p>
+    <p id="sensor-status" role="status" hidden></p>
     <div class="sensor-actions">
       <button class="primary" id="smile-confirm">I’m smiling</button>
       <button class="back" id="sensor-cancel">Cancel</button>
@@ -260,7 +261,8 @@
     const sensor = el('sensor');
     el('next').addEventListener('click', () => {
       if (step === 2) {
-        el('sensor-status').textContent = 'Simulated sensor ready';
+        el('sensor-status').textContent = '';
+        el('sensor-status').hidden = true;
         el('smile-confirm').disabled = false;
         sensor.showModal();
         return;
@@ -270,6 +272,7 @@
     });
     el('smile-confirm').addEventListener('click', () => {
       sensor.classList.add('scanning');
+      el('sensor-status').hidden = false;
       el('sensor-status').textContent = 'Scanning smile…';
       el('smile-confirm').disabled = true;
       scanTimer = setTimeout(() => {
